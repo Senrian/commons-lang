@@ -332,7 +332,7 @@ public class LocaleUtils {
             return new Locale(str);
         }
         final int limit = 3;
-        final char separator = str.indexOf(UNDERSCORE) != -1 ? UNDERSCORE : DASH;
+        final char separator = str.indexOf(UNDERSCORE) >= 0 ? UNDERSCORE : DASH;
         final String[] segments = str.split(String.valueOf(separator), 3);
         final String language = segments[0];
         if (segments.length == 2) {
