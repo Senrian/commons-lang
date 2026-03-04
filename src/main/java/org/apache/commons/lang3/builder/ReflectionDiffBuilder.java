@@ -186,7 +186,7 @@ public class ReflectionDiffBuilder<T> implements Builder<DiffResult<T>> {
     }
 
     private boolean accept(final Field field) {
-        if (field.getName().indexOf(ClassUtils.INNER_CLASS_SEPARATOR_CHAR) != -1 || Modifier.isTransient(field.getModifiers())
+        if (field.getName().indexOf(ClassUtils.INNER_CLASS_SEPARATOR_CHAR) >= 0 || Modifier.isTransient(field.getModifiers())
                 || Modifier.isStatic(field.getModifiers()) || Arrays.binarySearch(excludeFieldNames, field.getName()) >= 0) {
             // Rejected.
             return false;

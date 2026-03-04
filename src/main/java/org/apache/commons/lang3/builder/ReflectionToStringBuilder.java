@@ -601,7 +601,7 @@ public class ReflectionToStringBuilder extends ToStringBuilder {
      * @return Whether or not to append the given {@link Field}.
      */
     protected boolean accept(final Field field) {
-        if (field.getName().indexOf(ClassUtils.INNER_CLASS_SEPARATOR_CHAR) != -1) {
+        if (field.getName().indexOf(ClassUtils.INNER_CLASS_SEPARATOR_CHAR) >= 0) {
             // Reject field from inner class.
             return false;
         }
